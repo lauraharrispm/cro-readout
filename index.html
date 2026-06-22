@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly CRO Readout — Sample</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --ink: #1a1f1c;
+    --ink-soft: #4a5450;
+    --ink-faint: #8a948f;
+    --paper: #faf8f3;
+    --card: #ffffff;
+    --line: #e3e0d6;
+    --line-soft: #eeebe2;
+    --green: #1d5c45;
+    --green-soft: #e8f0ea;
+    --amber: #9a6a18;
+    --amber-soft: #f8efdc;
+    --red: #9a3838;
+    --red-soft: #f6e6e3;
+    --blue: #2f5573;
+    --blue-soft: #e6eef4;
+    --accent: #1d5c45;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 0;
+  }
+
+  .sheet {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 64px 56px 80px;
+  }
+
+  /* ---- Sample banner ---- */
+  .sample-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+    background: var(--amber-soft);
+    border: 1px solid #e8d4a8;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-bottom: 36px;
+  }
+  .sample-flag::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+
+  /* ---- Masthead ---- */
+  .masthead {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 22px;
+    margin-bottom: 8px;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .meta-row b { color: var(--ink); font-weight: 600; }
+
+  /* ---- TL;DR ---- */
+  .tldr {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin: 34px 0 44px;
+  }
+  .tldr h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .tldr p {
+    font-family: 'Newsreader', serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .tldr p .hl { color: var(--green); font-weight: 600; }
+  .tldr p .hl-down { color: var(--red); font-weight: 600; }
+  .tldr-list { list-style: none; margin: 0 0 16px; }
+  .tldr-list li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 11px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .tldr-list li:last-child { margin-bottom: 0; }
+  .tldr-list .hl { color: var(--green); font-weight: 600; }
+  .b-mark {
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+  }
+  .b-mark.win { background: var(--green); }
+  .b-mark.neu { background: var(--blue); }
+  .b-mark.amber { background: var(--amber); }
+  .b-mark.next { background: var(--ink-faint); border-radius: 50%; }
+  .tldr-net {
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .tldr-net b { color: var(--green); }
+
+  /* ---- Scorecard ---- */
+  .scorecard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+  .metric .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .metric .val {
+    font-family: 'Newsreader', serif;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .metric .delta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .delta.up { color: var(--green); }
+  .delta.down-good { color: var(--green); }
+  .delta.flat { color: var(--ink-faint); }
+
+  /* ---- Section headers ---- */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 0 0 22px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-head .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .section-head h3 {
+    font-family: 'Newsreader', serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .section + .section { margin-top: 52px; }
+
+  /* ---- Deep dive experiment ---- */
+  .exp-deep {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .exp-deep .exp-top {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .exp-id {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .exp-deep h4 {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+  .badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    display: inline-block;
+  }
+  .badge.win { background: var(--green-soft); color: var(--green); }
+  .badge.running { background: var(--blue-soft); color: var(--blue); }
+  .badge.loss { background: var(--red-soft); color: var(--red); }
+  .badge.inconclusive { background: var(--amber-soft); color: var(--amber); }
+
+  .hyp {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .hyp .lead { font-style: normal; font-weight: 600; color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+
+  /* results grid */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .result-col {
+    padding: 22px 28px;
+  }
+  .result-col:first-child { border-right: 1px solid var(--line-soft); }
+  .result-col .ctitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+  }
+  .variant-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px dotted var(--line);
+  }
+  .variant-row:last-child { border-bottom: none; }
+  .variant-row .vname { font-size: 13.5px; }
+  .variant-row .vname b { font-weight: 600; }
+  .variant-row .vval {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .variant-row.winner .vval { color: var(--green); font-weight: 600; }
+
+  .stat-line {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+  .stat-line .k { color: var(--ink-faint); display: inline-block; min-width: 108px; }
+  .stat-line .v { color: var(--ink); font-weight: 500; }
+
+  /* lift bar */
+  .liftbar-wrap { margin-top: 18px; }
+  .liftbar-label {
+    display: flex; justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+  .liftbar {
+    height: 30px;
+    background: var(--line-soft);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .liftbar .ci {
+    position: absolute;
+    top: 0; bottom: 0;
+    background: var(--green-soft);
+    border-left: 1px solid var(--green);
+    border-right: 1px solid var(--green);
+  }
+  .liftbar .point {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--green);
+  }
+  .liftbar .zero {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--ink-faint);
+  }
+
+  .takeaway {
+    padding: 20px 28px 24px;
+    border-top: 1px solid var(--line-soft);
+    background: #fcfbf7;
+  }
+  .takeaway .ctitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 8px; font-weight: 600;
+  }
+  .takeaway-lead {
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--green-soft);
+  }
+  .takeaway p { font-size: 14.5px; color: var(--ink); line-height: 1.6; }
+  .rec {
+    margin-top: 14px;
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px;
+  }
+  .rec .arrow { color: var(--green); font-weight: 700; font-family: 'IBM Plex Mono', monospace; }
+  .rec b { font-weight: 600; }
+
+  /* ---- Summary table ---- */
+  .exp-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .exp-table thead th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .exp-table tbody td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 13.5px;
+    vertical-align: top;
+  }
+  .exp-table tbody tr:last-child td { border-bottom: none; }
+  .exp-table .t-name { font-weight: 600; width: 34%; }
+  .exp-table .t-name .tid { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-faint); font-weight: 400; display: block; margin-top: 3px; }
+  .dash-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--blue);
+    text-decoration: none;
+    margin-top: 9px;
+    padding: 4px 9px;
+    border: 1px solid #cfdde8;
+    border-radius: 4px;
+    background: var(--blue-soft);
+    transition: background 0.15s;
+  }
+  .dash-link:hover { background: #d8e6f0; }
+  .dash-link svg { width: 11px; height: 11px; flex-shrink: 0; }
+  .exp-table .t-metric { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+  .exp-table .pos { color: var(--green); font-weight: 600; }
+  .exp-table .neg { color: var(--red); font-weight: 600; }
+  .exp-table .neu { color: var(--ink-faint); }
+
+  /* ---- Next / queue ---- */
+  .queue-list { list-style: none; }
+  .queue-item {
+    display: flex;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line-soft);
+    align-items: baseline;
+  }
+  .queue-item:last-child { border-bottom: none; }
+  .queue-rank {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    color: var(--accent);
+    font-weight: 500;
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .queue-body { flex: 1; }
+  .queue-body .qt { font-weight: 600; font-size: 14.5px; margin-bottom: 3px; }
+  .queue-body .qd { font-size: 13px; color: var(--ink-soft); }
+  .queue-tags { display: flex; gap: 8px; flex-shrink: 0; }
+  .qtag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--line-soft);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .qtag.hi { background: var(--green-soft); color: var(--green); }
+
+  /* ---- footer ---- */
+  .foot {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    line-height: 1.7;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .foot a { color: var(--accent); text-decoration: none; }
+
+  .lede {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  /* ---- Gantt ---- */
+  .gantt-section { margin-bottom: 52px; }
+  .gantt {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 38px 28px 18px;
+    margin-bottom: 14px;
+  }
+  .gantt-axis {
+    position: relative;
+    height: 16px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .gantt-axis span {
+    position: absolute;
+    top: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  .gantt-today {
+    position: absolute;
+    top: 30px; bottom: 14px;
+    width: 1px;
+    background: var(--accent);
+    z-index: 3;
+  }
+  .gantt-today span {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    color: var(--accent);
+    background: var(--green-soft);
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .gantt-row {
+    position: relative;
+    height: 74px;
+    margin-bottom: 6px;
+  }
+  .gbar {
+    position: absolute;
+    top: 8px;
+    height: 22px;
+    border-radius: 4px;
+    z-index: 2;
+  }
+  .gbar-done {
+    background: var(--green);
+    display: flex;
+    align-items: center;
+  }
+  .gbar-run {
+    background: var(--blue);
+  }
+  .gbar-ext {
+    position: absolute;
+    top: 8px;
+    height: 22px;
+    border-radius: 0 4px 4px 0;
+    background: repeating-linear-gradient(
+      45deg,
+      #d3e0ea,
+      #d3e0ea 4px,
+      #e6eef4 4px,
+      #e6eef4 8px
+    );
+    border: 1px dashed #a9c2d4;
+    border-left: none;
+    z-index: 1;
+  }
+  .gbar-text {
+    padding: 0 12px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .gbar-text .gbar-name {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .gbar-text .gbar-sub {
+    color: rgba(255,255,255,0.8);
+    font-size: 10.5px;
+    margin-left: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .gtag-done {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(255,255,255,0.22);
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 8px;
+    font-style: normal;
+  }
+  .gbar-label {
+    position: absolute;
+    top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 60%;
+  }
+  .gbar-label .gbar-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .gbar-label .gbar-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  .gbar-label .gbar-sub em { font-style: italic; }
+  .gtag-done-inline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    font-style: normal;
+    vertical-align: middle;
+  }
+  .gantt-legend {
+    display: flex;
+    gap: 22px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    padding-left: 4px;
+  }
+  .gantt-legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .lg { width: 18px; height: 11px; border-radius: 3px; display: inline-block; }
+  .lg-done { background: var(--green); }
+  .lg-run { background: var(--blue); }
+  .lg-ext {
+    background: repeating-linear-gradient(45deg, #d3e0ea, #d3e0ea 4px, #e6eef4 4px, #e6eef4 8px);
+    border: 1px dashed #a9c2d4;
+  }
+
+  @media (max-width: 720px) {
+    .sheet { padding: 40px 24px 56px; }
+    .scorecard { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .result-col:first-child { border-right: none; border-bottom: 1px solid var(--line-soft); }
+    h1 { font-size: 30px; }
+    .queue-item { flex-wrap: wrap; }
+    .gantt { overflow-x: auto; padding: 38px 16px 18px; }
+    .gbar-label .gbar-name { font-size: 11px; }
+    .gantt-legend { flex-wrap: wrap; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="sample-flag">Illustrative sample — fictional data for portfolio purposes</div>
+
+  <div class="masthead">
+    <div class="kicker">Weekly CRO Readout</div>
+    <h1>Care funnel experimentation: Week 6</h1>
+    <div class="meta-row">
+      <span><b>Program:</b> Acquisition &amp; onboarding CRO</span>
+      <span><b>Week of:</b> June 22, 2026</span>
+      <span><b>Owner:</b> Laura Harris</span>
+      <span><b>Audience:</b> VP Product &amp; Eng, Growth</span>
+    </div>
+  </div>
+
+  <div class="tldr">
+    <h2>The one-minute version</h2>
+    <p class="tldr-net"><b>The funnel is improving overall and the primary call this week is a clean win.</b> Advisor-call deflection is the one open question.</p>
+    <ul class="tldr-list">
+      <li><span class="b-mark win"></span><b>Eligibility-check reorder won</b> (+6.4% to checkout, 98% confidence) and is cleared to ship to 100%.</li>
+      <li><span class="b-mark neu"></span><b>Primary funnel conversion is up:</b> 4.12% conversion to purchase (28-day), <span class="hl">+0.34 pts vs. baseline</span>.</li>
+      <li><span class="b-mark neu"></span><b>Self-serve mix is climbing:</b> 71% of purchases (secondary metric), <span class="hl">+5 pts since week 1</span>.</li>
+      <li><span class="b-mark amber"></span><b>Optional-advisor-call framing is trending neutral</b> on self-serve mix and needs another week before we call it.</li>
+      <li><span class="b-mark next"></span><b>Up next:</b> pricing-anchor test, the highest-impact item in a re-ranked queue.</li>
+    </ul>
+  </div>
+
+  <!-- GANTT -->
+  <div class="section gantt-section">
+    <div class="section-head">
+      <span class="num">00</span>
+      <h3>Experimentation overview</h3>
+    </div>
+    <p class="lede"><b>3 tests live, 4 shipped, 9 in queue</b> (2 entered this week). Below: where each running test sits against its expected run length. The dashed extension shows estimated time still needed to reach statistical horizon.</p>
+
+    <div class="gantt">
+      <!-- axis -->
+      <div class="gantt-axis">
+        <span style="left:0%;">Jun 1</span>
+        <span style="left:20%;">Jun 8</span>
+        <span style="left:40%;">Jun 15</span>
+        <span style="left:60%;">Jun 22</span>
+        <span style="left:80%;">Jun 29</span>
+        <span style="left:100%; transform:translateX(-100%);">Jul 6</span>
+      </div>
+
+      <!-- today line -->
+      <div class="gantt-today" style="left:60%;"><span>Today · Jun 22</span></div>
+
+      <!-- rows -->
+      <div class="gantt-row">
+        <div class="gbar gbar-done" style="left:0%; width:60%;"></div>
+        <div class="gbar-label" style="left:0%;">
+          <span class="gbar-name">Eligibility check moved earlier <em class="gtag-done-inline">Complete</em></span>
+          <span class="gbar-sub"><em>EXP-0042 · Ship to 100%</em></span>
+        </div>
+      </div>
+
+      <div class="gantt-row">
+        <div class="gbar gbar-run" style="left:20%; width:40%;"></div>
+        <div class="gbar-ext" style="left:60%; width:8.5%;"></div>
+        <div class="gbar-label" style="left:20%;">
+          <span class="gbar-name">Compress scheduling window</span>
+          <span class="gbar-sub"><em>Results as early as June 25</em></span>
+        </div>
+      </div>
+
+      <div class="gantt-row">
+        <div class="gbar gbar-run" style="left:34.3%; width:25.7%;"></div>
+        <div class="gbar-ext" style="left:60%; width:17%;"></div>
+        <div class="gbar-label" style="left:34.3%;">
+          <span class="gbar-name">Reframe advisor call as optional</span>
+          <span class="gbar-sub"><em>Results as early as June 28</em></span>
+        </div>
+      </div>
+
+      <div class="gantt-row">
+        <div class="gbar gbar-run" style="left:45.7%; width:14.3%;"></div>
+        <div class="gbar-ext" style="left:60%; width:34.3%;"></div>
+        <div class="gbar-label" style="left:45.7%;">
+          <span class="gbar-name">Pre-signup clinician preview cards</span>
+          <span class="gbar-sub"><em>Results as early as July 4</em></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gantt-legend">
+      <span><i class="lg lg-done"></i> Completed</span>
+      <span><i class="lg lg-run"></i> Elapsed</span>
+      <span><i class="lg lg-ext"></i> Estimated time remaining</span>
+    </div>
+  </div>
+
+  <!-- DEEP DIVE -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h3>This week's call: eligibility check, moved earlier</h3>
+    </div>
+    <p class="lede">The headline result. Other tests are summarized in the table that follows.</p>
+
+    <div class="exp-deep">
+      <div class="exp-top">
+        <div class="exp-id">EXP-0042 · 21 days · 18,400 users/arm · 98% confidence</div>
+        <h4>Move insurance eligibility check before clinician matching <span class="badge win">Win · ship to 100%</span></h4>
+        <p class="hyp"><span class="lead">Hypothesis</span><b>If</b> we surface insurance eligibility before clinician matching, <b>then</b> checkout progression rises, because we remove the coverage question before asking users to invest time, <b>without</b> hurting match quality.</p>
+      </div>
+
+      <div class="takeaway takeaway-lead">
+        <div class="ctitle">Recommendation</div>
+        <div class="rec">
+          <span class="arrow">&rarr;</span>
+          <span><b>Ship to 100% this week.</b> Coverage uncertainty was a load-bearing drop-off driver, and the win is clean: lift held past novelty, guardrails flat. Follow-on filed as EXP-0051: pre-fill eligibility from the card scan to cut the step entirely.</span>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-col">
+          <div class="ctitle">Checkout-start rate</div>
+          <div class="variant-row">
+            <span class="vname">Control <b>(match first)</b></span>
+            <span class="vval">38.1%</span>
+          </div>
+          <div class="variant-row winner">
+            <span class="vname">Variant <b>(eligibility first)</b></span>
+            <span class="vval">40.5%</span>
+          </div>
+          <div class="liftbar-wrap">
+            <div class="liftbar-label"><span>+6.4% relative lift, 95% CI</span><span>+6.4%</span></div>
+            <div class="liftbar">
+              <div class="zero" style="left: 20%;"></div>
+              <div class="ci" style="left: 33%; width: 38%;"></div>
+              <div class="point" style="left: 52%;"></div>
+            </div>
+            <div class="liftbar-label" style="margin-top:6px;"><span>+1.8%</span><span>excludes zero</span><span>+11.0%</span></div>
+          </div>
+        </div>
+        <div class="result-col">
+          <div class="ctitle">Statistical detail</div>
+          <div class="stat-line">
+            <span class="k">Confidence</span> <span class="v">98% · p = 0.018</span><br>
+            <span class="k">Power at MDE</span> <span class="v">0.86</span><br>
+            <span class="k">Guardrails</span> <span class="v">match-completion, support tickets flat</span><br>
+            <span class="k">Novelty check</span> <span class="v">lift held weeks 2–3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h3>Everything else, at a glance</h3>
+    </div>
+    <p class="lede">Three running, one called. Confidence and recommended action for each.</p>
+
+    <table class="exp-table">
+      <thead>
+        <tr>
+          <th>Experiment</th>
+          <th>Status</th>
+          <th>Result so far</th>
+          <th>Recommendation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="t-name">Reframe advisor call as optional<span class="tid">EXP-0047</span><a class="dash-link" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="1.5"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="6.5" y1="6.5" x2="6.5" y2="14"/></svg>View PostHog dashboard</a></td>
+          <td><span class="badge running">Live · day 9</span></td>
+          <td class="t-metric"><span class="neu">Self-serve mix +, total conv −1.1%</span><br><span class="neu">71% conf · not significant</span></td>
+          <td>Hold. Too early to call either direction. Let it reach horizon (est. 6 more days) before deciding. Watch for advisor-assisted users who would have converted self-serve anyway.</td>
+        </tr>
+        <tr>
+          <td class="t-name">Compress scheduling window to 7 days<span class="tid">EXP-0045</span><a class="dash-link" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="1.5"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="6.5" y1="6.5" x2="6.5" y2="14"/></svg>View PostHog dashboard</a></td>
+          <td><span class="badge running">Live · day 14</span></td>
+          <td class="t-metric"><span class="pos">Booking rate +3.2%</span><br><span class="neu">91% conf · nearly there</span></td>
+          <td>Continue 3–4 days to clear 95%. Early read is positive and guardrails (no-show rate) are flat.</td>
+        </tr>
+        <tr>
+          <td class="t-name">Pre-signup clinician preview cards<span class="tid">EXP-0039</span><a class="dash-link" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="1.5"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="6.5" y1="6.5" x2="6.5" y2="14"/></svg>View PostHog dashboard</a></td>
+          <td><span class="badge running">Live · day 5</span></td>
+          <td class="t-metric"><span class="neu">Too early to read</span><br><span class="neu">underpowered until ~day 12</span></td>
+          <td>No action. Monitoring instrumentation only; confirmed events firing correctly this week.</td>
+        </tr>
+        <tr>
+          <td class="t-name">Single-field email-first capture<span class="tid">EXP-0038</span><a class="dash-link" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="1.5"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="6.5" y1="6.5" x2="6.5" y2="14"/></svg>View PostHog dashboard</a></td>
+          <td><span class="badge inconclusive">Inconclusive</span></td>
+          <td class="t-metric"><span class="neu">+0.4%, CI spans zero</span><br><span class="neu">flat at horizon</span></td>
+          <td>Called flat. No ship. Logged to findings library; not worth a re-run unless capture form changes for other reasons.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- QUEUE -->
+  <div class="section">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h3>What's next, ranked</h3>
+    </div>
+    <p class="lede">Re-prioritized this week against expected impact, effort, and the advisor-call deflection goal. Top 3 of 9.</p>
+
+    <ul class="queue-list">
+      <li class="queue-item">
+        <span class="queue-rank">1</span>
+        <div class="queue-body">
+          <div class="qt">Price/value anchor before the plan-selection step</div>
+          <div class="qd">Set expectation on cost earlier so plan selection reads as confirmation, not sticker shock. Directly targets the largest remaining drop-off.</div>
+        </div>
+        <div class="queue-tags"><span class="qtag hi">High impact</span><span class="qtag">Med effort</span></div>
+      </li>
+      <li class="queue-item">
+        <span class="queue-rank">2</span>
+        <div class="queue-body">
+          <div class="qt">Pre-fill eligibility from card scan (follow-on to EXP-0042)</div>
+          <div class="qd">Compounds this week's win by removing the surfaced step entirely. Sequenced to ship after 0042 is at 100%.</div>
+        </div>
+        <div class="queue-tags"><span class="qtag hi">High impact</span><span class="qtag">High effort</span></div>
+      </li>
+      <li class="queue-item">
+        <span class="queue-rank">3</span>
+        <div class="queue-body">
+          <div class="qt">Self-serve nudge for advisor-call-eligible users</div>
+          <div class="qd">If EXP-0047 confirms forced optionality hurts, test a softer in-flow nudge instead. Hedge on the secondary metric.</div>
+        </div>
+        <div class="queue-tags"><span class="qtag">Med impact</span><span class="qtag">Low effort</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <div>
+      Sample artifact · Laura Harris · Fractional Growth PM<br>
+      <a href="https://lauraharrispm.com">lauraharrispm.com</a> · laura.harris.pm@gmail.com
+    </div>
+    <div style="text-align:right;">
+      Source: PostHog experiments + dashboards<br>
+      Cadence: weekly async + 30-min working session
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
